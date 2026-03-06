@@ -13,7 +13,6 @@ app = Flask(__name__)
 CORS(app)  # Allows the HTML file to talk to this server
 
 
-
 # Load models once at startup (not on every request)
 print("[INFO] Loading MinMaxScaler and XGBoost model...")
 scaler = joblib.load('minmax_scaler.pkl')
@@ -50,7 +49,6 @@ def process_url_for_ml(raw_url):
 
 
 @app.route('/analyze', methods=['POST'])
-    
 def analyze():
     data = request.get_json()
     if not data or 'url' not in data:
